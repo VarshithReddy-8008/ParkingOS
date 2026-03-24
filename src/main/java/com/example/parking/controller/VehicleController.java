@@ -4,8 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;   // ✅ IMPORTANT
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -35,10 +36,41 @@ public class VehicleController
         return service.exitVehicle(id);
     }
 
-    // ✅ ADD THIS METHOD
     @GetMapping("/all")
-    public List<Vehicle> getAllVehicles()
+    public List<Vehicle> getAll()
     {
         return service.getAllVehicles();
+    }
+
+    @GetMapping("/available-slots")
+    public List<Integer> getSlots()
+    {
+        return service.getAvailableSlots();
+    }
+
+    @GetMapping("/active")
+    public List<Vehicle> getActive()
+    {
+        return service.getActiveVehicles();
+    }
+
+    @GetMapping("/best-slot")
+    public int bestSlot()
+    {
+        return service.getBestSlot();
+    }
+
+    @GetMapping("/predict")
+    public String predict()
+    {
+        return service.predictTraffic();
+    }
+
+    // 🗑 NEW API
+    @DeleteMapping("/clear")
+    public String clearAll()
+    {
+        service.clearAllVehicles();
+        return "All records cleared";
     }
 }

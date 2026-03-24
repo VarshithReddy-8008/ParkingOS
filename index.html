@@ -1,331 +1,607 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Parking</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParkOS — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-body
-{
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: black;
-    color: white;
-    overflow-x: hidden;
-}
+  :root {
+    --bg: #07080d;
+    --surface: #0e1018;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8ff57;
+    --accent2: #57d9ff;
+    --text: #f0f2f5;
+    --muted: #5a5f72;
+    --error: #ff5c5c;
+    --success: #57ff9a;
+  }
 
-/* Background Animation */
-canvas
-{
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -1;
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Heading */
-h1
-{
-    text-align: center;
-    padding: 20px;
-    font-size: 34px;
-    color: #00f2ff;
-    text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff;
-    animation: glow 2s infinite alternate;
-}
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
 
-@keyframes glow
-{
-    from { text-shadow: 0 0 10px #00f2ff; }
-    to { text-shadow: 0 0 30px #00f2ff; }
-}
+  /* ---- LEFT PANEL ---- */
+  .left-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    overflow: hidden;
+    background: #080a10;
+  }
 
-/* Card UI */
-.card
-{
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 20px;
-    margin: 20px auto;
-    width: 80%;
-    box-shadow: 0 0 25px rgba(0,255,255,0.2);
-    transition: 0.4s;
-}
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,255,87,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,255,87,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridShift 20s linear infinite;
+  }
 
-.card:hover
-{
-    transform: translateY(-5px) scale(1.02);
-}
+  @keyframes gridShift {
+    from { background-position: 0 0; }
+    to   { background-position: 48px 48px; }
+  }
 
-/* Inputs */
-input
-{
-    padding: 12px;
-    margin: 10px;
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: pulse 6s ease-in-out infinite alternate;
+  }
+
+  .orb1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #c8ff57, transparent 70%);
+    top: -80px; left: -80px;
+  }
+
+  .orb2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #57d9ff, transparent 70%);
+    bottom: 60px; right: 0;
+    animation-delay: 3s;
+  }
+
+  @keyframes pulse {
+    from { opacity: 0.15; transform: scale(0.95); }
+    to   { opacity: 0.3; transform: scale(1.05); }
+  }
+
+  .brand {
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .brand-icon {
+    width: 42px; height: 42px;
+    background: var(--accent);
     border-radius: 10px;
-    border: none;
-    width: 220px;
-    background: #111;
-    color: white;
-    outline: none;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
 
-/* Buttons */
-button
-{
-    padding: 12px 20px;
-    margin: 10px;
-    border-radius: 10px;
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-name span { color: var(--accent); }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .hero-text h2 .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .stats-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 32px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- RIGHT PANEL ---- */
+  .right-panel {
+    width: 480px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    position: relative;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 380px;
+    animation: slideUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-group {
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 36px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
     border: none;
-    background: linear-gradient(45deg, #00f2ff, #0077ff);
-    color: white;
-    font-weight: bold;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 9px;
     cursor: pointer;
-    transition: 0.3s;
-}
+    transition: all 0.25s ease;
+  }
 
-button:hover
-{
-    transform: scale(1.1);
-    box-shadow: 0 0 20px #00f2ff;
-}
+  .tab-btn.active {
+    background: var(--accent);
+    color: #07080d;
+    font-weight: 700;
+  }
 
-/* Table */
-table
-{
-    width: 90%;
-    margin: auto;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
 
-th
-{
-    background: #00f2ff;
-    color: black;
-    padding: 12px;
-}
+  .form-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
 
-td
-{
-    padding: 12px;
-    border-bottom: 1px solid #333;
-}
+  .form-group {
+    margin-bottom: 18px;
+  }
 
-tr:hover
-{
-    background: rgba(0,255,255,0.1);
-}
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 13px 14px 13px 42px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,255,87,0.1);
+  }
+
+  input::placeholder { color: var(--muted); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #07080d;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200,255,87,0.3); }
+  .submit-btn:hover::after { opacity: 0.07; }
+  .submit-btn:active { transform: translateY(0); }
+
+  .status-msg {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    display: none;
+  }
+
+  .status-msg.success {
+    display: block;
+    background: rgba(87,255,154,0.1);
+    border: 1px solid rgba(87,255,154,0.25);
+    color: var(--success);
+  }
+
+  .status-msg.error {
+    display: block;
+    background: rgba(255,92,92,0.1);
+    border: 1px solid rgba(255,92,92,0.25);
+    color: var(--error);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .loading-ring {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(7,8,13,0.3);
+    border-top-color: #07080d;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+    display: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bottom-note {
+    position: absolute;
+    bottom: 28px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Floating particle dots */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) scale(0); }
+    10%  { opacity: 0.6; transform: scale(1); }
+    90%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-400px) scale(0.5); }
+  }
+
+  @media (max-width: 768px) {
+    .left-panel { display: none; }
+    .right-panel { width: 100%; }
+  }
 </style>
 </head>
-
 <body>
 
-<canvas id="bg"></canvas>
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="grid-bg"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
 
-<h1>🚀 Vehicle Parking Management System </h1>
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
 
-<!-- ENTRY -->
-<div class="card">
-<h2>Vehicle Entry</h2>
-<input id="number" placeholder="Vehicle Number">
-<input id="type" placeholder="Vehicle Type">
-<input id="slot" placeholder="Slot Number"><br>
-<button onclick="entry()">Park Vehicle</button>
+  <div class="brand">
+    <a class="brand-logo" href="#">
+      <div class="brand-icon">🅿</div>
+      <span class="brand-name">Park<span>OS</span></span>
+    </a>
+  </div>
+
+  <div class="hero-text">
+    <h2>Smart Parking<br>for the <span class="highlight">Modern City</span></h2>
+    <p>Real-time slot management, AI-powered recommendations, and seamless vehicle tracking — all in one platform.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-val">500+</span>
+      <span class="stat-label">Slots Managed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">24/7</span>
+      <span class="stat-label">Monitoring</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">₹0</span>
+      <span class="stat-label">Hidden Fees</span>
+    </div>
+  </div>
 </div>
 
-<!-- EXIT -->
-<div class="card">
-<h2>Vehicle Exit</h2>
-<input id="exitId" placeholder="Vehicle ID"><br>
-<button onclick="exitVehicle()">Exit Vehicle</button>
-</div>
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="form-container">
 
-<!-- TABLE -->
-<div class="card">
-<h2>Parking Records</h2>
-<button onclick="loadVehicles()">Load Data</button>
+    <!-- Tabs -->
+    <div class="tab-group">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+    </div>
 
-<table id="table">
-<tr>
-<th>ID</th>
-<th>Number</th>
-<th>Type</th>
-<th>Slot</th>
-<th>Fee</th>
-</tr>
-</table>
-</div>
+    <!-- Login Form -->
+    <div id="loginForm">
+      <div class="form-title">Welcome back</div>
+      <div class="form-subtitle">Sign in to your ParkOS account</div>
 
-<!-- DASHBOARD -->
-<div class="card">
-<h2>📊 Dashboard</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUsername" placeholder="Enter your username">
+        </div>
+      </div>
 
-<p>Total Vehicles: <span id="totalVehicles">0</span></p>
-<p>Total Revenue: ₹<span id="totalRevenue">0</span></p>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+      </div>
 
-<canvas id="chart" height="100"></canvas>
+      <button class="submit-btn" onclick="login()">
+        <span class="loading-ring" id="loginRing"></span>
+        Sign In →
+      </button>
+
+      <div class="status-msg" id="loginMsg"></div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" style="display:none">
+      <div class="form-title">Get started</div>
+      <div class="form-subtitle">Create a new ParkOS account</div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="signupUsername" placeholder="Choose a username">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="signupPassword" placeholder="Create a password">
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="signup()">
+        <span class="loading-ring" id="signupRing"></span>
+        Create Account →
+      </button>
+
+      <div class="status-msg" id="signupMsg"></div>
+    </div>
+
+  </div>
+
+  <div class="bottom-note">ParkOS © 2025 — Secure & Encrypted</div>
 </div>
 
 <script>
+  // Generate particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = Math.random() * 0.5;
+    container.appendChild(p);
+  }
 
-// 🔵 PARTICLE BACKGROUND
-const canvas = document.getElementById("bg");
-const ctx = canvas.getContext("2d");
+  function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+    document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = isLogin ? 'none' : 'block';
+  }
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+  function showMsg(id, msg, type) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'status-msg ' + type;
+  }
 
-let particles = [];
+  function signup() {
+    const ring = document.getElementById('signupRing');
+    ring.style.display = 'inline-block';
 
-for(let i=0;i<100;i++)
-{
-    particles.push({
-        x: Math.random()*canvas.width,
-        y: Math.random()*canvas.height,
-        r: Math.random()*2,
-        d: Math.random()*1
-    });
-}
-
-function draw()
-{
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    ctx.fillStyle = "#00f2ff";
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = "#00f2ff";
-
-    particles.forEach(p =>
-    {
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fill();
-
-        p.y += p.d;
-        if(p.y > canvas.height) p.y = 0;
-    });
-
-    requestAnimationFrame(draw);
-}
-draw();
-
-// 🚗 ENTRY
-function entry()
-{
-    fetch("http://localhost:8080/parking/entry",
-    {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            vehicleNumber: document.getElementById("number").value,
-            vehicleType: document.getElementById("type").value,
-            slotNumber: document.getElementById("slot").value
-        })
+    fetch("http://localhost:8080/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: document.getElementById("signupUsername").value,
+        password: document.getElementById("signupPassword").value
+      })
     })
-    .then(res => res.json())
-    .then(data =>
-    {
-        alert("🚗 Parked ID: " + data.id);
-        loadVehicles();
-    });
-}
-
-// 🚪 EXIT
-function exitVehicle()
-{
-    let id = document.getElementById("exitId").value;
-
-    fetch(`http://localhost:8080/parking/exit/${id}`,
-    {
-        method: "PUT"
+    .then(res => res.text())
+    .then(msg => {
+      ring.style.display = 'none';
+      showMsg('signupMsg', msg, msg.toLowerCase().includes('success') || msg.toLowerCase().includes('created') ? 'success' : 'error');
     })
-    .then(res => res.json())
-    .then(data =>
-    {
-        alert("💰 Fee: ₹" + data.fee);
-        loadVehicles();
+    .catch(() => {
+      ring.style.display = 'none';
+      showMsg('signupMsg', 'Connection error. Is the server running?', 'error');
     });
-}
+  }
 
-// 📊 DASHBOARD
-let chart;
+  function login() {
+    const ring = document.getElementById('loginRing');
+    ring.style.display = 'inline-block';
 
-function updateDashboard(data)
-{
-    document.getElementById("totalVehicles").innerText = data.length;
-
-    let totalRevenue = 0;
-    let types = {};
-
-    data.forEach(v =>
-    {
-        totalRevenue += v.fee;
-
-        if(types[v.vehicleType])
-            types[v.vehicleType]++;
-        else
-            types[v.vehicleType] = 1;
+    fetch("http://localhost:8080/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: document.getElementById("loginUsername").value,
+        password: document.getElementById("loginPassword").value
+      })
+    })
+    .then(res => res.text())
+    .then(msg => {
+      ring.style.display = 'none';
+      if (msg === "Login success") {
+        showMsg('loginMsg', '✓ Login successful! Redirecting...', 'success');
+        setTimeout(() => { window.location.href = 'parking.html'; }, 1000);
+      } else {
+        showMsg('loginMsg', msg || 'Invalid credentials.', 'error');
+      }
+    })
+    .catch(() => {
+      ring.style.display = 'none';
+      showMsg('loginMsg', 'Connection error. Is the server running?', 'error');
     });
+  }
 
-    document.getElementById("totalRevenue").innerText = totalRevenue;
-
-    let labels = Object.keys(types);
-    let values = Object.values(types);
-
-    if(chart) chart.destroy();
-
-    chart = new Chart(document.getElementById("chart"),
-    {
-        type: 'bar',
-        data:
-        {
-            labels: labels,
-            datasets:
-            [{
-                label: 'Vehicles by Type',
-                data: values
-            }]
-        }
-    });
-}
-
-// 📥 LOAD DATA
-function loadVehicles()
-{
-    fetch("http://localhost:8080/parking/all")
-    .then(res => res.json())
-    .then(data =>
-    {
-        let table = document.getElementById("table");
-
-        table.innerHTML = `
-        <tr>
-            <th>ID</th>
-            <th>Number</th>
-            <th>Type</th>
-            <th>Slot</th>
-            <th>Fee</th>
-        </tr>`;
-
-        data.forEach(v =>
-        {
-            table.innerHTML += `
-            <tr>
-                <td>${v.id}</td>
-                <td>${v.vehicleNumber}</td>
-                <td>${v.vehicleType}</td>
-                <td>${v.slotNumber}</td>
-                <td>${v.fee}</td>
-            </tr>`;
-        });
-
-        updateDashboard(data);
-    });
-}
-
+  // Enter key support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const isLogin = document.getElementById('loginForm').style.display !== 'none';
+      isLogin ? login() : signup();
+    }
+  });
 </script>
 
 </body>

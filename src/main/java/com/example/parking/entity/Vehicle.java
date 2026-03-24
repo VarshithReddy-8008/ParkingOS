@@ -1,7 +1,11 @@
 package com.example.parking.entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
 public class Vehicle
@@ -17,77 +21,26 @@ public class Vehicle
     private LocalDateTime exitTime;
     private double fee;
 
-    public Vehicle()
-    {
-    }
+    public Vehicle() {}
 
-    public Long getId()
-    {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id)
-    {
-        this.id = id;
-    }
+    public String getVehicleNumber() { return vehicleNumber; }
+    public void setVehicleNumber(String vehicleNumber) { this.vehicleNumber = vehicleNumber; }
 
-    public String getVehicleNumber()
-    {
-        return vehicleNumber;
-    }
+    public String getVehicleType() { return vehicleType; }
+    public void setVehicleType(String vehicleType) { this.vehicleType = vehicleType; }
 
-    public void setVehicleNumber(String vehicleNumber)
-    {
-        this.vehicleNumber = vehicleNumber;
-    }
+    public int getSlotNumber() { return slotNumber; }
+    public void setSlotNumber(int slotNumber) { this.slotNumber = slotNumber; }
 
-    public String getVehicleType()
-    {
-        return vehicleType;
-    }
+    public LocalDateTime getEntryTime() { return entryTime; }
+    public void setEntryTime(LocalDateTime entryTime) { this.entryTime = entryTime; }
 
-    public void setVehicleType(String vehicleType)
-    {
-        this.vehicleType = vehicleType;
-    }
+    public LocalDateTime getExitTime() { return exitTime; }
+    public void setExitTime(LocalDateTime exitTime) { this.exitTime = exitTime; }
 
-    public int getSlotNumber()
-    {
-        return slotNumber;
-    }
-
-    public void setSlotNumber(int slotNumber)
-    {
-        this.slotNumber = slotNumber;
-    }
-
-    public LocalDateTime getEntryTime()
-    {
-        return entryTime;
-    }
-
-    public void setEntryTime(LocalDateTime entryTime)
-    {
-        this.entryTime = entryTime;
-    }
-
-    public LocalDateTime getExitTime()
-    {
-        return exitTime;
-    }
-
-    public void setExitTime(LocalDateTime exitTime)
-    {
-        this.exitTime = exitTime;
-    }
-
-    public double getFee()
-    {
-        return fee;
-    }
-
-    public void setFee(double fee)
-    {
-        this.fee = fee;
-    }
+    public double getFee() { return fee; }
+    public void setFee(double fee) { this.fee = fee; }
 }
